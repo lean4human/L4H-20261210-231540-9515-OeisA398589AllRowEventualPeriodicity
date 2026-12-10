@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-231540-9515-OeisA398589AllRowEventualPeriodicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each natural number $k$, let $a_k$ be the infinite sequence beginning with $k$. All terms are at least $k$. After any occurrence of a value $x$, that value is banned for the next $x$ positions. At every subsequent position choose the least allowed value. Equivalently, define the row by\n\n$$a_k(0)=k,\\qquad a_k(t)=\\min\\{x\\in\\mathbb{N}: k\\le x,\\ \\forall s<t,\\ a_k(s)=x\\Rightarrow s+x<t\\}\\quad(t>0).$$\n\nProve the conjecture that every row is eventually periodic.\n\n$$\\forall k\\in\\mathbb{N},\\ \\exists N,p\\in\\mathbb{N},\\ p>0,\\ \\forall t\\ge N,\\ a_k(t+p)=a_k(t).$$",
+          "title": "Weinstein’s conjecture on eventual periodicity of every OEIS A398589 row",
+          "value": "Establishes eventual periodicity for the infinite greedy self-banning sequence for every natural-number starting value, extending the source’s reported finite verification to all rows."
+        },
+        "zh": {
+          "statement": "对每个自然数 $k$，令 $a_k$ 为以 $k$ 开头的无限序列。所有项均至少为 $k$。数值 $x$ 每出现一次，接下来的 $x$ 个位置都禁止再次取该值。每个后续位置取允许的最小数值。等价地，按以下规则定义该行。\n\n$$a_k(0)=k,\\qquad a_k(t)=\\min\\{x\\in\\mathbb{N}: k\\le x,\\ \\forall s<t,\\ a_k(s)=x\\Rightarrow s+x<t\\}\\quad(t>0).$$\n\n证明每一行都最终周期化的猜想。\n\n$$\\forall k\\in\\mathbb{N},\\ \\exists N,p\\in\\mathbb{N},\\ p>0,\\ \\forall t\\ge N,\\ a_k(t+p)=a_k(t).$$",
+          "title": "Weinstein 关于 OEIS A398589 所有行最终周期化的猜想",
+          "value": "证明每个自然数起始值对应的无限贪心自禁数列均最终周期化，将原条目所述有限范围验证推广到所有行。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joshua B. Weinstein"
+        ],
+        "locator": "OEIS A398589, COMMENTS, second conjecture: All of the rows in this sequence are eventually periodic. Sequence definition and OFFSET.",
+        "path": "README.md",
+        "prior_credit": "Joshua B. Weinstein authored the OEIS entry and posed the conjecture. The entry credits Martin Fuller with verification through row index 100. The fixed TrureTuring theorem eventual_periodicity gives a full proof via a bound on the values and a finite deterministic orbit.",
+        "revision": "caa6a4634160895061e0a7ada6736f5aded96cb1",
+        "sha256": "7719f0a0f5dbc8489298ac7dcdd02438a3dcba5680f420a9b1161b9450fae037"
+      },
+      "state": "preparing",
+      "target_digest": "a26a5dd753ebfa4e003aac2668fad5868a5eb95ced8f87eccc184d58f5a2dcab"
+    }
+  }
 }
