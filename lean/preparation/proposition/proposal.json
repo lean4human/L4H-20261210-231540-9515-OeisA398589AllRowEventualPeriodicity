@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $k$, let $a_k$ be the infinite sequence beginning with $k$. All terms are at least $k$.",
+      "id": "initialized-row",
+      "lean_fragment": "noncomputable def a398589RowStep (k t : ℕ) (rec : (m : ℕ) → m < t → ℕ) : ℕ := by\n  classical\n  exact\n    if ht : t = 0 then k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "After any occurrence of a value $x$, that value is banned for the next $x$ positions.",
+      "id": "ban-interval",
+      "lean_fragment": "def a398589Legal (k t x : ℕ) (h : ℕ → ℕ) : Prop :=\n  k ≤ x ∧ ∀ s, s < t → h s = x → s + x < t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a_k(0)=k,\\qquad a_k(t)=\\min\\{x\\in\\mathbb{N}: k\\le x,\\ \\forall s<t,\\ a_k(s)=x\\Rightarrow s+x<t\\}\\quad(t>0).$$",
+      "id": "least-legal-total-recursion",
+      "lean_fragment": "noncomputable def a398589RowStep (k t : ℕ) (rec : (m : ℕ) → m < t → ℕ) : ℕ := by\n  classical\n  exact\n    if ht : t = 0 then k\n    else Nat.find (show ∃ x, a398589Legal k t x\n      (fun s => if hs : s < t then rec s hs else 0) from by\n        classical\n        let candidates : Finset ℕ := (Finset.range (t + 1)).image (fun i => k + i)\n        let h : ℕ → ℕ := fun s => if hs : s < t then rec s hs else 0\n        let used : Finset ℕ := (Finset.range t).image h\n        have hc : candidates.card = t + 1 := by\n          dsimp [candidates]\n          rw [Finset.card_image_iff.mpr]\n          · simp\n          · intro i hi j hj hij\n            exact Nat.add_left_cancel hij\n        have hu : used.card ≤ t := Finset.card_image_le.trans (by simp)\n        obtain ⟨x, hx, hxu⟩ := Finset.exists_mem_notMem_of_card_lt_card\n          (by omega : used.card < candidates.card)\n        refine ⟨x, ?_, ?_⟩\n        · obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hx\n          omega\n        · intro s hs hsx\n          exfalso\n          apply hxu\n          exact Finset.mem_image.mpr ⟨s, Finset.mem_range.mpr hs, hsx⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Natural numbers include zero. The time index $t=0$ corresponds to OEIS column 1. Each row is continued indefinitely under the least-allowed-value rule. The OEIS entry displays a finite truncation through the first full period whenever the row is eventually periodic.",
+      "id": "untruncated-natural-domain",
+      "lean_fragment": "noncomputable def a398589Row (k t : ℕ) : ℕ :=\n  Nat.strongRec (motive := fun _ => ℕ) (a398589RowStep k) t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\forall k\\in\\mathbb{N},\\ \\exists N,p\\in\\mathbb{N},\\ p>0,\\ \\forall t\\ge N,\\ a_k(t+p)=a_k(t).$$",
+      "id": "eventual-periodicity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, ∃ N p : ℕ, 0 < p ∧\n    ∀ t : ℕ, N ≤ t → a398589Row k (t + p) = a398589Row k t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-caa6a4634160895061e0a7ada6736f5aded96cb1",
+  "reading": {
+    "en": {
+      "contribution": "The target states the complete conjecture for every natural row index, including zero, with a positive period and a possibly zero preperiod for each row. The fixed Trureturing result establishes this by bounding row values and applying periodicity of a finite deterministic orbit.",
+      "credit": "Joshua B. Weinstein is the author of OEIS A398589 and the proposer of its second conjecture. The entry credits Martin Fuller with verification through row index one hundred. Trureturing supplies the later complete formal solution, recorded as Definition 1.1 and Theorem 1.2 in Eventual periodicity of the self-banning rows.",
+      "motivation": "The greedy self-banning rule produces an infinite row for every natural starting value. Weinstein asked whether all these rows eventually repeat, and the OEIS entry reports verification through row index one hundred.",
+      "statement": "For each natural number $k$, let $a_k$ be the infinite sequence beginning with $k$. All terms are at least $k$. After any occurrence of a value $x$, that value is banned for the next $x$ positions. At every subsequent position choose the least allowed value. Equivalently, define the row by\n\n$$a_k(0)=k,\\qquad a_k(t)=\\min\\{x\\in\\mathbb{N}: k\\le x,\\ \\forall s<t,\\ a_k(s)=x\\Rightarrow s+x<t\\}\\quad(t>0).$$\n\nProve the conjecture that every row is eventually periodic.\n\n$$\\forall k\\in\\mathbb{N},\\ \\exists N,p\\in\\mathbb{N},\\ p>0,\\ \\forall t\\ge N,\\ a_k(t+p)=a_k(t).$$",
+      "title": "Weinstein’s conjecture on eventual periodicity of every OEIS A398589 row"
+    },
+    "zh": {
+      "contribution": "形式化目标保留全部自然数行号（含零），要求每一行存在正周期，允许前周期长度为零。固定版本的 Trureturing 定理通过行值有界与有限确定性轨道的周期性给出完整证明。",
+      "credit": "Joshua B. Weinstein 是 OEIS A398589 条目的作者及第二条猜想的提出者。条目将行号不超过一百的验证归功于 Martin Fuller。Trureturing 的《自禁数列各行的最终周期性》中定义 1.1 和定理 1.2 登记了后续完整形式化解答。",
+      "motivation": "贪心自禁规则为每个自然数起始值生成一条无限行。Weinstein 提问所有行是否最终重复，OEIS 条目记载了行号不超过一百的验证结果。",
+      "statement": "对每个自然数 $k$，令 $a_k$ 为以 $k$ 开头的无限序列。所有项均至少为 $k$。数值 $x$ 每出现一次，接下来的 $x$ 个位置都禁止再次取该值。每个后续位置取允许的最小数值。等价地，按以下规则定义该行。\n\n$$a_k(0)=k,\\qquad a_k(t)=\\min\\{x\\in\\mathbb{N}: k\\le x,\\ \\forall s<t,\\ a_k(s)=x\\Rightarrow s+x<t\\}\\quad(t>0).$$\n\n证明每一行都最终周期化的猜想。\n\n$$\\forall k\\in\\mathbb{N},\\ \\exists N,p\\in\\mathbb{N},\\ p>0,\\ \\forall t\\ge N,\\ a_k(t+p)=a_k(t).$$",
+      "title": "Weinstein 关于 OEIS A398589 所有行最终周期化的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-231540-9515-OeisA398589AllRowEventualPeriodicity",
+  "review_scope": {
+    "boundary_cases": "Zero is an actual row in the OEIS examples. Initialization is explicit, the ban lasts through the endpoint, and periods must be positive. A zero threshold describes a purely periodic row and is valid here.",
+    "correspondence": {
+      "conclusion": "Each row separately admits a natural threshold and a positive natural period with equal values at every time beyond or equal to that threshold.",
+      "correspondence": "The source row n corresponds to the Lean argument k and OEIS column one corresponds to time zero. For each earlier appearance s of label x, the next x positions are excluded, giving the strict comparison s+x<t. Nat.find implements the lexicographically earliest choice, and the concluding proposition has the exact eventual-periodicity quantifiers.",
+      "definitions": "The source starts row n with value n in column one. Subsequent values are the least natural labels at least n that have expired after self-banning for the number of positions specified by each label. The frozen row uses strong recursion and the least witness.",
+      "hypotheses": "The row parameter is natural, including zero, and the complete infinite greedy continuation is used. Existence of legal labels is intrinsic to the definition. No bound or initial periodicity is assumed.",
+      "reviewer": "site-review-jBm6ffEcgqx1yIqftq_y4ihWoPkRznAoL9goxasxMOI",
+      "scope": "The goal is the complete second conjecture of A398589. The first conjecture asks for nonempty preperiods for row indices greater than two and is separately recorded in the dossier. Fuller is credited for the finite verification, and the later full result is the Trureturing theorem.",
+      "source_statement": "The second conjecture in the COMMENTS section of OEIS A398589 says that all rows in the sequence are eventually periodic. The AUTHOR field identifies Joshua B. Weinstein and the date September 8, 2026."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib and defines the total recursion in place using natural strong recursion, Nat.find and finite-set cardinality. The fixed upstream theorem is a later solution independent of the target definitions.",
+    "domains": "Every row label, value, earlier and current time, threshold and period is a natural number. Time starts at zero, with no upper bound on time or on the natural starting label.",
+    "nonvacuity": "At positive time t, at least one of the t+1 distinct labels from k through k+t is absent from the t earlier positions. This ensures the minimum is defined regardless of the periodicity conclusion.",
+    "preparer": "site-publication-caa6a4634160895061e0a7ada6736f5aded96cb1",
+    "reviewer": "site-review-jBm6ffEcgqx1yIqftq_y4ihWoPkRznAoL9goxasxMOI",
+    "source_sha256": "7719f0a0f5dbc8489298ac7dcdd02438a3dcba5680f420a9b1161b9450fae037",
+    "target_digest": "a26a5dd753ebfa4e003aac2668fad5868a5eb95ced8f87eccc184d58f5a2dcab"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua B. Weinstein"
+    ],
+    "locator": "OEIS A398589, COMMENTS, second conjecture: All of the rows in this sequence are eventually periodic. Sequence definition and OFFSET.",
+    "path": "README.md",
+    "prior_credit": "Joshua B. Weinstein authored the OEIS entry and posed the conjecture. The entry credits Martin Fuller with verification through row index 100. The fixed TrureTuring theorem eventual_periodicity gives a full proof via a bound on the values and a finite deterministic orbit.",
+    "revision": "caa6a4634160895061e0a7ada6736f5aded96cb1",
+    "sha256": "7719f0a0f5dbc8489298ac7dcdd02438a3dcba5680f420a9b1161b9450fae037"
+  },
+  "source_digest": "7719f0a0f5dbc8489298ac7dcdd02438a3dcba5680f420a9b1161b9450fae037",
+  "sources": {
+    "README.md": {
+      "sha256": "7719f0a0f5dbc8489298ac7dcdd02438a3dcba5680f420a9b1161b9450fae037"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef a398589Legal (k t x : ℕ) (h : ℕ → ℕ) : Prop :=\n  k ≤ x ∧ ∀ s, s < t → h s = x → s + x < t\n\nnoncomputable def a398589RowStep (k t : ℕ) (rec : (m : ℕ) → m < t → ℕ) : ℕ := by\n  classical\n  exact\n    if ht : t = 0 then k\n    else Nat.find (show ∃ x, a398589Legal k t x\n      (fun s => if hs : s < t then rec s hs else 0) from by\n        classical\n        let candidates : Finset ℕ := (Finset.range (t + 1)).image (fun i => k + i)\n        let h : ℕ → ℕ := fun s => if hs : s < t then rec s hs else 0\n        let used : Finset ℕ := (Finset.range t).image h\n        have hc : candidates.card = t + 1 := by\n          dsimp [candidates]\n          rw [Finset.card_image_iff.mpr]\n          · simp\n          · intro i hi j hj hij\n            exact Nat.add_left_cancel hij\n        have hu : used.card ≤ t := Finset.card_image_le.trans (by simp)\n        obtain ⟨x, hx, hxu⟩ := Finset.exists_mem_notMem_of_card_lt_card\n          (by omega : used.card < candidates.card)\n        refine ⟨x, ?_, ?_⟩\n        · obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hx\n          omega\n        · intro s hs hsx\n          exfalso\n          apply hxu\n          exact Finset.mem_image.mpr ⟨s, Finset.mem_range.mpr hs, hsx⟩)\n\nnoncomputable def a398589Row (k t : ℕ) : ℕ :=\n  Nat.strongRec (motive := fun _ => ℕ) (a398589RowStep k) t\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, ∃ N p : ℕ, 0 < p ∧\n    ∀ t : ℕ, N ≤ t → a398589Row k (t + p) = a398589Row k t\n",
+    "state": "preparing",
+    "target_digest": "a26a5dd753ebfa4e003aac2668fad5868a5eb95ced8f87eccc184d58f5a2dcab"
+  },
+  "target_id": "proposition"
+}
