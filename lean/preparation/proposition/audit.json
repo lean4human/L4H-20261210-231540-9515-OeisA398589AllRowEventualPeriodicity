@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The row label zero is permitted and matches the explicit zero row in the OEIS examples.",
+      "clause": "initialized-row",
+      "conclusion": "Initialization is exactly the source value in column one, and all later values use the row label as their lower bound.",
+      "definitions": "The zero branch of a398589RowStep returns the row label itself. The outer natural strong recursion evaluates that branch at time zero.",
+      "dependencies": "The initialization and bound use natural numbers and the defined row step with its explicit existence proof.",
+      "hypotheses": "Every entry must be at least its row label. The predicate a398589Legal enforces this bound on every subsequent label.",
+      "nonvacuity": "Every natural row label has an initial value, and the total recursion supplies all subsequent values independently of periodicity.",
+      "quantifiers": "The row label and time parameter range over all natural numbers, and the initial time is zero for every row.",
+      "scope_and_credit": "Joshua B. Weinstein supplied the original row rule in OEIS A398589. The indexing translation preserves all source rows.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of the candidate time with s+x still means a ban. A zero label bans zero following positions, consistent with the zero row.",
+      "clause": "ban-interval",
+      "conclusion": "For an occurrence at s, the next x positions end at s+x. Reuse becomes eligible at s+x+1, matching the strict inequality.",
+      "definitions": "a398589Legal combines the lower bound with the strict expiration inequality for each earlier equal label.",
+      "dependencies": "The test uses natural addition, strict order, equality and the history function supplied to the row step.",
+      "hypotheses": "The prior value triggers a ban for as many subsequent positions as its own numerical value, exactly as the source specifies.",
+      "nonvacuity": "An absent label always satisfies the earlier-occurrence condition, so a finite history cannot exclude all labels at least the row label.",
+      "quantifiers": "The legality test ranges over every earlier natural time s strictly below the candidate time t and checks every occurrence of the candidate label x.",
+      "scope_and_credit": "The exclusion condition is the self-banning rule in Weinstein’s original sequence definition. It determines the actual greedy trajectory.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit zero branch produces k, and the positive-time branch handles the first subsequent position and every longer history.",
+      "clause": "least-legal-total-recursion",
+      "conclusion": "The step returns the unique least legal natural label, the lexicographically earliest continuation required by the source.",
+      "definitions": "Nat.find selects the least witness to a398589Legal. The finite candidate set proves existence, while the minimum ranges over the full predicate.",
+      "dependencies": "Finite ranges, their images and cardinality establish existence. Strong recursion supplies all earlier values.",
+      "hypotheses": "There are t+1 distinct candidates from k through k+t and at most t labels in the history. An unused candidate is automatically legal.",
+      "nonvacuity": "The cardinality proof guarantees a legal candidate independently of periodicity, so the minimum exists for every positive time.",
+      "quantifiers": "At each positive natural time the minimum ranges over all natural labels at least k, and legality checks all strictly earlier times for the fixed row.",
+      "scope_and_credit": "The OEIS lexicographically earliest row definition and Trureturing Blueprint Definition 1.1 identify precisely this initialized least-legal row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit source example at row zero fixes the lower row boundary. Every finite history has a next value.",
+      "clause": "untruncated-natural-domain",
+      "conclusion": "The property is imposed on the full greedy continuation, whose finite truncation is displayed whenever the row is eventually periodic.",
+      "definitions": "a398589Row applies Nat.strongRec to the row step with a constant natural-valued motive, giving the full infinite continuation.",
+      "dependencies": "The row depends on the history function and total step by ordinary natural strong recursion.",
+      "hypotheses": "Natural time zero represents OEIS column one. The first-period truncation is the source convention for displaying eventually periodic rows.",
+      "nonvacuity": "The recursion defines each row even before eventual periodicity is established, guaranteeing a well-defined sequence for every label.",
+      "quantifiers": "The row takes two natural number arguments. For a fixed row label its domain includes every natural time from zero onward.",
+      "scope_and_credit": "The infinite continuation follows the A398589 definition and comments. The one-based column index follows the initial value notation T(n,1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold may be zero, as allowed by pure periodicity in the source examples. Row zero is included and the period is positive.",
+      "clause": "eventual-periodicity",
+      "conclusion": "Every row admits a natural threshold and strictly positive natural period with equal values before and after that shift at every time beyond or equal to the threshold.",
+      "definitions": "a398589Row defines the actual infinite greedy sequence, and the positive period is a shift within that same sequence.",
+      "dependencies": "The target depends on the defined row. The value bound and finite deterministic orbit are proof ingredients of the fixed upstream theorem.",
+      "hypotheses": "There are no extra premises on the row label or length. The mandatory positive period excludes the trivial zero shift.",
+      "nonvacuity": "All infinite rows are defined by total recursion. A positive period and equality along the entire tail are substantive obligations for these rows.",
+      "quantifiers": "The universal natural row label precedes two existential natural witnesses, which may depend on the row. Equality is quantified over every time at least the threshold.",
+      "scope_and_credit": "The complete target is Weinstein’s second COMMENTS conjecture. Fuller is credited for verification through row index 100. Trureturing Theorem 1.2 proves this entire conjecture. The first conjecture about nonempty preperiods is independent.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0213201a2ea3a86dbb9b1fb1891f3270f19c96cf7bf48b49d9610a4135ceef6a",
+  "repository": "lean4human/L4H-20261210-231540-9515-OeisA398589AllRowEventualPeriodicity",
+  "reviewer_operation": "site-review-jBm6ffEcgqx1yIqftq_y4ihWoPkRznAoL9goxasxMOI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently checked the original OEIS A398589 sequence definition, OFFSET, examples, both COMMENTS conjectures and AUTHOR against the frozen README and Lean bytes. The initialization, lower bound, strict self-ban interval, least legal choice, total infinite continuation and all-row eventual-periodicity conclusion agree. The threshold is nonnegative and the period strictly positive, with witnesses depending on the row and every later time covered. The first conjecture about nonempty preperiods for row indices greater than two is an independent source question. The later Trureturing declaration proves the complete second conjecture with identical row definitions.",
+  "source_digest": "7719f0a0f5dbc8489298ac7dcdd02438a3dcba5680f420a9b1161b9450fae037",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "证明每个自然数起始值对应的无限贪心自禁数列均最终周期化，将原条目所述有限范围验证推广到所有行。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is an actual row in the OEIS examples. Initialization is explicit, the ban lasts through the endpoint, and periods must be positive. A zero threshold describes a purely periodic row and is valid here.",
+        "correspondence": {
+          "conclusion": "Each row separately admits a natural threshold and a positive natural period with equal values at every time beyond or equal to that threshold.",
+          "correspondence": "The source row n corresponds to the Lean argument k and OEIS column one corresponds to time zero. For each earlier appearance s of label x, the next x positions are excluded, giving the strict comparison s+x<t. Nat.find implements the lexicographically earliest choice, and the concluding proposition has the exact eventual-periodicity quantifiers.",
+          "definitions": "The source starts row n with value n in column one. Subsequent values are the least natural labels at least n that have expired after self-banning for the number of positions specified by each label. The frozen row uses strong recursion and the least witness.",
+          "hypotheses": "The row parameter is natural, including zero, and the complete infinite greedy continuation is used. Existence of legal labels is intrinsic to the definition. No bound or initial periodicity is assumed.",
+          "reviewer": "site-review-jBm6ffEcgqx1yIqftq_y4ihWoPkRznAoL9goxasxMOI",
+          "scope": "The goal is the complete second conjecture of A398589. The first conjecture asks for nonempty preperiods for row indices greater than two and is separately recorded in the dossier. Fuller is credited for the finite verification, and the later full result is the Trureturing theorem.",
+          "source_statement": "The second conjecture in the COMMENTS section of OEIS A398589 says that all rows in the sequence are eventually periodic. The AUTHOR field identifies Joshua B. Weinstein and the date September 8, 2026."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib and defines the total recursion in place using natural strong recursion, Nat.find and finite-set cardinality. The fixed upstream theorem is a later solution independent of the target definitions.",
+        "domains": "Every row label, value, earlier and current time, threshold and period is a natural number. Time starts at zero, with no upper bound on time or on the natural starting label.",
+        "evidence": {
+          "audit_sha256": "04dd60860ae275f90656264bc2498ba95855ab3f0fbeb5f49656e9be87e79971",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0213201a2ea3a86dbb9b1fb1891f3270f19c96cf7bf48b49d9610a4135ceef6a"
+        },
+        "nonvacuity": "At positive time t, at least one of the t+1 distinct labels from k through k+t is absent from the t earlier positions. This ensures the minimum is defined regardless of the periodicity conclusion.",
+        "preparer": "site-publication-caa6a4634160895061e0a7ada6736f5aded96cb1",
+        "reviewer": "site-review-jBm6ffEcgqx1yIqftq_y4ihWoPkRznAoL9goxasxMOI",
+        "source_sha256": "7719f0a0f5dbc8489298ac7dcdd02438a3dcba5680f420a9b1161b9450fae037",
+        "target_digest": "a26a5dd753ebfa4e003aac2668fad5868a5eb95ced8f87eccc184d58f5a2dcab"
+      },
       "source": {
         "authors": [
           "Joshua B. Weinstein"
@@ -34,7 +58,7 @@
         "revision": "caa6a4634160895061e0a7ada6736f5aded96cb1",
         "sha256": "7719f0a0f5dbc8489298ac7dcdd02438a3dcba5680f420a9b1161b9450fae037"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a26a5dd753ebfa4e003aac2668fad5868a5eb95ced8f87eccc184d58f5a2dcab"
     }
   }
